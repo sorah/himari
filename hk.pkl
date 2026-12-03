@@ -1,5 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v1.39.0/hk@1.39.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v1.39.0/hk@1.39.0#/Builtins.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.0.1/hk@2.0.1#/Config.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.0.1/hk@2.0.1#/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
   ["rubocop"] {
@@ -11,7 +11,7 @@ local linters = new Mapping<String, Step> {
   }
   ["actionlint"] = Builtins.actionlint
   ["check-added-large-files"] = Builtins.check_added_large_files
-  ["check-byte-order-marker"] = Builtins.check_byte_order_marker
+  ["byte-order-marker"] = Builtins.byte_order_marker
   ["check-merge-conflict"] = Builtins.check_merge_conflict
   ["check-symlinks"] = Builtins.check_symlinks
   ["trailing-whitespace"] = Builtins.trailing_whitespace
