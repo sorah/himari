@@ -338,7 +338,7 @@ module Himari
 
       redirect back_to
     rescue Himari::Services::UpstreamAuthentication::UnauthorizedError => e
-      logger&.warn(Himari::LogLine.new('authentication denied', req: request_as_log, err: e.class.inspect, allowed: e.result.authn_result.allowed, uid: request.env.fetch('omniauth.auth')[:uid], provider: request.env.fetch('omniauth.auth')[:provider], result: e.as_log, existing_session: current_user&.as_log))
+      logger&.warn(Himari::LogLine.new('authentication denied', req: request_as_log, err: e.class.inspect, allowed: e.result.authn_result&.allowed, uid: request.env.fetch('omniauth.auth')[:uid], provider: request.env.fetch('omniauth.auth')[:provider], result: e.as_log, existing_session: current_user&.as_log))
       message_human = e.result.authn_result&.user_facing_message
       halt(401, "Unauthorized#{message_human ? "; #{message_human}" : nil}")
     end
